@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>مهام المحل</title>
+<meta name="theme-color" content="#7b1e1e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="مهام المحل">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+  html,body{margin:0;height:100%;background:#7b1e1e;overflow:hidden}
+  iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#7b1e1e}
+  .splash{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+    color:#fff;font-family:Tahoma,Arial,sans-serif;font-size:18px}
+  .splash img{width:96px;height:96px;border-radius:22px}
+</style>
+</head>
+<body>
+<div class="splash" id="splash"><img src="icon-192.png" alt=""><div>مهام المحل</div></div>
+<iframe id="app" src="https://script.google.com/macros/s/AKfycbzuxRQhfoWd1Ep4ZH4t9W2aD1JBRC57jY0Y5VuQiNdrQwe1x_8IdWTVjg4I5iqbo_RyCA/exec" allow="camera; clipboard-write" title="مهام المحل"></iframe>
+<script>
+  document.getElementById('app').addEventListener('load', function(){ document.getElementById('splash').remove(); });
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function(){});
+</script>
+</body>
+</html>
