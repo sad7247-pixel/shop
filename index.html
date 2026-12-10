@@ -24,7 +24,21 @@
 <div class="splash" id="splash"><img src="icon-192.png" alt=""><div>مهام المحل</div></div>
 <iframe id="app" src="https://script.google.com/macros/s/AKfycbzuxRQhfoWd1Ep4ZH4t9W2aD1JBRC57jY0Y5VuQiNdrQwe1x_8IdWTVjg4I5iqbo_RyCA/exec" allow="camera; clipboard-write" title="مهام المحل"></iframe>
 <script>
-  document.getElementById('app').addEventListener('load', function(){ document.getElementById('splash').remove(); });
+  // نحفظ الرقم السري ورمز التلفون هنا حتى التطبيق ما يطلب الرقم كل مرة تنفتح
+  function get(k){ try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
+  function put(k, v){ try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch (e) {} }
+  var dev = get('shopDev');
+  if (!/^[a-z0-9]{12,64}$/.test(dev)) {
+    var a = new Uint8Array(16); crypto.getRandomValues(a);
+    dev = Array.prototype.map.call(a, function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+    put('shopDev', dev);
+  }
+  window.addEventListener('message', function (e) {
+    if (!/^https:\/\/[a-z0-9-]+[.-]script\.googleusercontent\.com$/.test(e.origin) || !e.data) return;
+    if (e.data.type === 'shop-hello') e.source.postMessage({ type: 'shop-init', pin: get('shopPin'), dev: dev }, e.origin);
+    else if (e.data.type === 'shop-pin') put('shopPin', String(e.data.pin || '').slice(0, 20));
+  });
+  document.getElementById('app').addEventListener('load', function(){ var s = document.getElementById('splash'); if (s) s.remove(); });
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function(){});
 </script>
 </body>
